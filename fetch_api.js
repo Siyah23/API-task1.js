@@ -2,7 +2,7 @@
 const base_URL = "https://matthew-dean-brown.github.io/lifechoices_api/"
 
 // TODO: Use fetch() with .then() to get all books and log them to the console
-fetch(`${base_URL}/books`)
+fetch(`${base_URL}`)
 .then((res) => {
   if (!res.ok) {
     throw new Error("Failed to fetch books")
@@ -19,7 +19,7 @@ fetch(`${base_URL}/books`)
 // TODO: Rewrite the same request as an asy"nc function using async/await
 async function getAllBooks(){
   try {
-    const res = await fetch(`${base_URL}/books`);
+    const res = await fetch(`${base_URL}`);
     if (!res.ok) {
       throw new Error("Failed to fetch books")
     }
@@ -35,7 +35,7 @@ getAllBooks();
 // TODO: Fetch a single book by its id and log its title and year using a template literal
 async function getSingleBook(id) {
   try {
-    const res = await fetch(`${base_URL}/books/${id}`);
+    const res = await fetch(`${base_URL}${id}`);
     if (!res.ok) {
       throw new Error(`Book with id ${id} was not found`)
     }
